@@ -131,7 +131,7 @@ Open the local URL displayed in your terminal, usually:
 ```text
 http://localhost:8501
 ```
-## 🚀 Live Demo
+## Live Demo
 
 [Open EduAssist AI](https://eduassist-ai-hskpxcnv8tpbb7xq5ywxpq.streamlit.app/)
 ## Future Improvements
