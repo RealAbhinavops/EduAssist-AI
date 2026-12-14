@@ -4,6 +4,9 @@ An AI-powered learning platform built with **Python, Streamlit, and Groq API**, 
 
 ## Features
 
+## Application Preview
+![EduAssist AI Home Dashboard](screenshots/home.png)
+
 ### 1. AI Study Assistant
 - Ask academic questions and receive AI-generated explanations.
 - Select subjects and assistance modes.
