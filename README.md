@@ -1,55 +1,96 @@
-# EduAssist AI – An AI-Powered Smart Learning Assistant
+# EduAssist AI – AI-Powered Smart Learning Assistant
 
-An AI capstone project built with **Python** and **Streamlit**, aligned with **UN Sustainable Development Goal 4 (Quality Education)** to promote inclusive, equitable, and personalized learning.
+An AI-powered learning platform built with **Python, Streamlit, and Groq API**, aligned with **UN Sustainable Development Goal 4 (Quality Education)**. EduAssist AI helps students understand academic topics, summarize study notes, generate practice quizzes, and discover free educational resources.
 
-## Project Scope (Phase 1)
+## Features
 
-This initial release establishes the clean, modular Streamlit dashboard interface and project structure:
+### 1. AI Study Assistant
+- Ask academic questions and receive AI-generated explanations.
+- Select subjects and assistance modes.
+- Get conversational learning support powered by the Groq API.
 
-- **Home**: Project overview, UN SDG 4 alignment metrics, interactive module cards, and capstone roadmap.
-- **AI Study Assistant**: Conversational study workspace with subject and assistance-mode controls (UI ready for AI model integration).
-- **Notes Summarizer**: Text paste or `.txt`/`.md` file upload workspace with deterministic text statistics and summary configuration.
-- **Quiz Generator**: Configurable practice quiz builder (topic, difficulty, question format, and question count).
-- **Study Resources**: Filterable directory of free, open-access educational platforms with session bookmarking and table view.
+### 2. Notes Summarizer
+- Paste study notes or upload `.txt` and `.md` files.
+- Generate short summaries and detailed summaries.
+- Extract important key points from study material.
 
-> **Note:** Phase 1 focuses strictly on the interface and local project structure. No fake AI responses or paid APIs are used. AI capabilities will be integrated step by step in upcoming phases.
+### 3. Quiz Generator
+- Generate quizzes based on a chosen topic.
+- Configure difficulty, question format, and question count.
+- Submit answers and receive scores and answer explanations.
+
+### 4. Study Resources
+- Browse free and open-access educational resources.
+- Search and filter resources by category.
+- Switch between card and table views.
+- Bookmark useful learning resources.
+
+### 5. Interactive Dashboard
+- Dedicated pages for each learning module.
+- Sidebar navigation.
+- Clean interface with a consistent educational theme.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Streamlit | Web application and interface |
+| Groq API | AI-powered learning features |
+| Groq LLM (`openai/gpt-oss-20b`) | Language model |
+| Python libraries | Text processing and application logic |
 
 ## Project Structure
 
 ```text
 EduAssist-AI/
+│
 ├── .streamlit/
-│   └── config.toml                # Educational dashboard theme and server settings
+│   └── config.toml
+│
 ├── app_pages/
-│   ├── home.py                    # Home dashboard and feature cards
-│   ├── ai_study_assistant.py      # AI Study Assistant UI
-│   ├── notes_summarizer.py        # Notes Summarizer UI
-│   ├── quiz_generator.py          # Quiz Generator UI
-│   └── study_resources.py         # Open-access SDG 4 Study Resources
+│   ├── home.py
+│   ├── ai_study_assistant.py
+│   ├── notes_summarizer.py
+│   ├── quiz_generator.py
+│   └── study_resources.py
+│
 ├── utils/
 │   ├── __init__.py
-│   └── constants.py               # Shared metadata, feature cards, and resources
-├── streamlit_app.py               # Main Streamlit entry point and sidebar navigation
-├── requirements.txt               # Python dependencies
-└── README.md                      # Project documentation
+│   ├── ai_client.py
+│   └── constants.py
+│
+├── streamlit_app.py
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
 
-## Getting Started (Local Setup)
+## Getting Started
 
-### 1. Prerequisites
+### Prerequisites
 
-- Python 3.10 or higher installed locally.
+- Python 3.10 or higher
+- Git
+- A Groq API key
 
-### 2. Create a Virtual Environment (Recommended)
+### 1. Clone the Repository
 
-On Windows (PowerShell):
+```bash
+git clone https://github.com/RealAbhinavops/EduAssist-AI.git
+cd EduAssist-AI
+```
+
+### 2. Create a Virtual Environment
+
+**Windows (PowerShell):**
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+.venv\Scripts\Activate.ps1
 ```
 
-On macOS / Linux:
+**macOS / Linux:**
 
 ```bash
 python3 -m venv .venv
@@ -59,19 +100,53 @@ source .venv/bin/activate
 ### 3. Install Dependencies
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-### 4. Run the Application
+### 4. Configure the Groq API Key
+
+Create a folder named `.streamlit` if it does not already exist.
+
+Inside it, create a file named `secrets.toml`:
+
+```toml
+GROQ_API_KEY = "your_groq_api_key"
+```
+
+Replace the placeholder with your own Groq API key.
+
+**Important:** Never upload `secrets.toml` or expose your API key publicly. It is excluded through `.gitignore`.
+
+### 5. Run the Application
 
 ```bash
-streamlit run streamlit_app.py
+python -m streamlit run streamlit_app.py
 ```
 
-The application will open in your browser at `http://localhost:8501`.
+Open the local URL displayed in your terminal, usually:
 
-## Planned Next Steps
+```text
+http://localhost:8501
+```
 
-1. **Phase 2**: Integrate an open/local or free-tier LLM pipeline for Notes Summarizer and Quiz Generator.
-2. **Phase 3**: Connect the AI Study Assistant to provide adaptive, context-aware explanations.
-3. **Phase 4**: Evaluate educational accuracy, usability, and UN SDG 4 impact.
+## Future Improvements
+
+- PDF document upload and text extraction.
+- Document-based question answering using Retrieval-Augmented Generation (RAG).
+- Student performance tracking and analytics.
+- Personalized study plans and learning recommendations.
+- Improved testing and AI response evaluation.
+
+## UN Sustainable Development Goal 4
+
+EduAssist AI supports **SDG 4 – Quality Education** by providing accessible learning assistance, study tools, practice assessments, and links to free educational resources.
+
+## Author
+
+**Abhinav Sharma**
+
+- GitHub: [RealAbhinavops](https://github.com/RealAbhinavops)
+
+---
+
+*Built as an AI capstone project focused on making learning more accessible and interactive.*
